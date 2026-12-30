@@ -7,6 +7,14 @@ on:
     types: [opened, synchronize, reopened, labeled, unlabeled]
     branches: [master]
 
+# buf-action posts its results as a pull request comment, which needs write
+# access. Without this block the job inherits the repository default, which
+# is read-only for a new repository, and the comment step fails with
+# "Resource not accessible by integration" after the checks themselves pass.
+permissions:
+  contents: read
+  pull-requests: write
+
 jobs:
   buf-check:
     runs-on: ubuntu-latest
