@@ -7,6 +7,14 @@ on:
     branches:
       - master
 
+# The action pushes its update branch and opens the pull request with
+# GITHUB_TOKEN, so the job needs write access. Without this block the job
+# inherits the repository default, which is read-only for a new repository,
+# and the push fails with a 403.
+permissions:
+  contents: write
+  pull-requests: write
+
 jobs:
   lockfile:
     runs-on: ubuntu-latest
